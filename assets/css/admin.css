@@ -1,0 +1,273 @@
+.upe-admin {
+	--upe-surface: #fff;
+	--upe-surface-soft: #f6f7f7;
+	--upe-border: #dcdcde;
+	--upe-text: #1d2327;
+	--upe-muted: #646970;
+	--upe-accent: var(--wp-admin-theme-color, #2271b1);
+	--upe-shadow: 0 14px 30px rgba(0, 0, 0, 0.06);
+	--upe-success: #00a32a;
+	--upe-radius: 14px;
+}
+
+.upe-admin *,
+.upe-admin *::before,
+.upe-admin *::after {
+	box-sizing: border-box;
+}
+
+.upe-hero,
+.upe-card,
+.upe-dropzone,
+.upe-preset-card {
+	background: var(--upe-surface);
+	border: 1px solid var(--upe-border);
+	border-radius: var(--upe-radius);
+	box-shadow: var(--upe-shadow);
+}
+
+.upe-hero,
+.upe-card {
+	padding: 20px 22px;
+	margin-top: 18px;
+}
+
+.upe-hero {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 18px;
+}
+
+.upe-hero h2 {
+	margin: 0 0 8px;
+}
+
+.upe-shortcut,
+.upe-muted,
+.upe-inline-meta,
+.upe-preview-meta {
+	color: var(--upe-muted);
+}
+
+.upe-tab-panel {
+	display: none;
+}
+
+.upe-tab-panel.is-active {
+	display: block;
+}
+
+.upe-grid {
+	display: grid;
+	gap: 14px;
+}
+
+.upe-grid-filters {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.upe-grid-import {
+	grid-template-columns: minmax(0, 1fr) auto;
+	margin-top: 16px;
+}
+
+.upe-grid-options {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	margin-top: 16px;
+}
+
+.upe-grow {
+	grid-column: span 2;
+}
+
+.upe-card label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 6px;
+}
+
+.upe-card input[type="text"],
+.upe-card input[type="search"],
+.upe-card input[type="url"],
+.upe-card input[type="date"],
+.upe-card select {
+	width: 100%;
+}
+
+.upe-toolbar,
+.upe-toolbar-left,
+.upe-toolbar-right,
+.upe-row-actions,
+.upe-hero-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.upe-toolbar {
+	justify-content: space-between;
+	flex-wrap: wrap;
+	margin-bottom: 16px;
+}
+
+.upe-toolbar-right {
+	flex-wrap: wrap;
+}
+
+.upe-progress-wrap {
+	margin-bottom: 16px;
+}
+
+.upe-progress {
+	height: 12px;
+	background: var(--upe-surface-soft);
+	border-radius: 999px;
+	overflow: hidden;
+	border: 1px solid var(--upe-border);
+}
+
+.upe-progress span {
+	display: block;
+	width: 0;
+	height: 100%;
+	background: linear-gradient(90deg, var(--upe-accent), #63a4ff);
+	transition: width 0.2s ease;
+}
+
+.upe-inline-result {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.upe-table td,
+.upe-table th {
+	padding: 12px;
+	vertical-align: top;
+}
+
+.upe-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-top: 12px;
+}
+
+.upe-dropzone {
+	position: relative;
+	padding: 32px 18px;
+	text-align: center;
+	border-style: dashed;
+	background: var(--upe-surface-soft);
+}
+
+.upe-dropzone input[type="file"] {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.upe-dropzone.is-dragover {
+	border-color: var(--upe-accent);
+	background: rgba(34, 113, 177, 0.08);
+}
+
+.upe-import-preview {
+	margin-top: 18px;
+}
+
+.upe-preview-meta {
+	display: flex;
+	gap: 18px;
+	margin-bottom: 10px;
+	font-size: 13px;
+}
+
+.upe-preset-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 16px;
+}
+
+.upe-preset-card {
+	padding: 16px;
+}
+
+.upe-preset-card h3 {
+	margin-top: 0;
+	margin-bottom: 8px;
+}
+
+.upe-toast {
+	position: fixed;
+	right: 20px;
+	bottom: 20px;
+	z-index: 9999;
+	padding: 12px 16px;
+	border-radius: 999px;
+	background: var(--upe-success);
+	color: #fff;
+	font-weight: 600;
+	opacity: 0;
+	transform: translateY(8px);
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.upe-toast.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+@media (max-width: 1100px) {
+	.upe-grid-filters {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.upe-grid-options {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 782px) {
+	.upe-hero,
+	.upe-toolbar,
+	.upe-toolbar-left,
+	.upe-toolbar-right,
+	.upe-grid-import,
+	.upe-preview-meta {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.upe-grid-filters,
+	.upe-grid-options {
+		grid-template-columns: 1fr;
+	}
+
+	.upe-grow {
+		grid-column: auto;
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	.upe-admin {
+		--upe-surface: #1f2328;
+		--upe-surface-soft: #111417;
+		--upe-border: #30363d;
+		--upe-text: #f0f6fc;
+		--upe-muted: #9ea7b3;
+		--upe-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+	}
+
+	.upe-admin,
+	.upe-admin h1,
+	.upe-admin h2,
+	.upe-admin h3,
+	.upe-admin label,
+	.upe-admin .widefat {
+		color: var(--upe-text);
+	}
+}
