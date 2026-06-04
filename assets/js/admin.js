@@ -186,7 +186,7 @@
 
 		state.importJobId = response.data.job_id;
 		$( '#upe-import-preview' ).html( response.data.preview_html );
-		$( '#upe-import-detected' ).text( response.data.detected ? 'Detected: ' + response.data.detected : '' );
+		$( '#upe-import-detected' ).text( response.data.detected ? 'Detected: ' + response.data.detected : 'Preview loaded. Review the detected rows below.' );
 		$( '#upe-start-import' ).prop( 'disabled', false );
 		$( '#upe-retry-failed' ).prop( 'hidden', true );
 		toast( upeAdmin.strings.importReady );

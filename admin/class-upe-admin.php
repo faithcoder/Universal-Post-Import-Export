@@ -131,153 +131,261 @@ class UPE_Admin {
 			</nav>
 
 			<div id="upe-tab-export" class="upe-tab-panel is-active">
-				<div class="upe-card">
-					<div class="upe-grid upe-grid-filters">
-						<div>
-							<label for="upe-post-type"><?php esc_html_e( 'Post Type', 'universal-post-import-export' ); ?></label>
-							<select id="upe-post-type">
-								<?php foreach ( $post_types as $post_type => $object ) : ?>
-									<option value="<?php echo esc_attr( $post_type ); ?>" <?php selected( $post_type, $default_type ); ?>><?php echo esc_html( $object->labels->singular_name ); ?></option>
-								<?php endforeach; ?>
-							</select>
+				<div class="upe-export-shell">
+					<div class="upe-export-main">
+						<div class="upe-card upe-export-card">
+							<div class="upe-section-heading">
+								<div>
+									<span class="upe-kicker"><?php esc_html_e( 'Filter', 'universal-post-import-export' ); ?></span>
+									<h2><?php esc_html_e( 'Find content to export', 'universal-post-import-export' ); ?></h2>
+								</div>
+								<span class="upe-format-pill"><?php esc_html_e( 'Live results', 'universal-post-import-export' ); ?></span>
+							</div>
+
+							<div class="upe-filter-highlight">
+								<label for="upe-search"><?php esc_html_e( 'Search Keyword', 'universal-post-import-export' ); ?></label>
+								<input id="upe-search" type="search" placeholder="<?php echo esc_attr__( 'Search title, content, excerpt, slug…', 'universal-post-import-export' ); ?>" />
+							</div>
+
+							<div class="upe-grid upe-grid-filters">
+								<div>
+									<label for="upe-post-type"><?php esc_html_e( 'Post Type', 'universal-post-import-export' ); ?></label>
+									<select id="upe-post-type">
+										<?php foreach ( $post_types as $post_type => $object ) : ?>
+											<option value="<?php echo esc_attr( $post_type ); ?>" <?php selected( $post_type, $default_type ); ?>><?php echo esc_html( $object->labels->singular_name ); ?></option>
+										<?php endforeach; ?>
+									</select>
+								</div>
+								<div>
+									<label for="upe-category"><?php esc_html_e( 'Category', 'universal-post-import-export' ); ?></label>
+									<select id="upe-category">
+										<option value=""><?php esc_html_e( 'All categories', 'universal-post-import-export' ); ?></option>
+										<?php foreach ( $categories as $term ) : ?>
+											<option value="<?php echo esc_attr( $term->slug ); ?>"><?php echo esc_html( $term->name ); ?></option>
+										<?php endforeach; ?>
+									</select>
+								</div>
+								<div>
+									<label for="upe-tag"><?php esc_html_e( 'Tag', 'universal-post-import-export' ); ?></label>
+									<select id="upe-tag">
+										<option value=""><?php esc_html_e( 'All tags', 'universal-post-import-export' ); ?></option>
+										<?php foreach ( $tags as $term ) : ?>
+											<option value="<?php echo esc_attr( $term->slug ); ?>"><?php echo esc_html( $term->name ); ?></option>
+										<?php endforeach; ?>
+									</select>
+								</div>
+								<div>
+									<label for="upe-author"><?php esc_html_e( 'Author', 'universal-post-import-export' ); ?></label>
+									<select id="upe-author">
+										<option value=""><?php esc_html_e( 'All authors', 'universal-post-import-export' ); ?></option>
+										<?php foreach ( $authors as $author ) : ?>
+											<option value="<?php echo esc_attr( $author->ID ); ?>"><?php echo esc_html( $author->display_name ); ?></option>
+										<?php endforeach; ?>
+									</select>
+								</div>
+								<div>
+									<label for="upe-status"><?php esc_html_e( 'Status', 'universal-post-import-export' ); ?></label>
+									<select id="upe-status">
+										<option value=""><?php esc_html_e( 'Any status', 'universal-post-import-export' ); ?></option>
+										<?php foreach ( $statuses as $status ) : ?>
+											<option value="<?php echo esc_attr( $status->name ); ?>"><?php echo esc_html( $status->label ); ?></option>
+										<?php endforeach; ?>
+									</select>
+								</div>
+								<div>
+									<label for="upe-date-from"><?php esc_html_e( 'Date From', 'universal-post-import-export' ); ?></label>
+									<input id="upe-date-from" type="date" />
+								</div>
+								<div>
+									<label for="upe-date-to"><?php esc_html_e( 'Date To', 'universal-post-import-export' ); ?></label>
+									<input id="upe-date-to" type="date" />
+								</div>
+								<div>
+									<label for="upe-custom-taxonomy"><?php esc_html_e( 'Custom Taxonomy', 'universal-post-import-export' ); ?></label>
+									<select id="upe-custom-taxonomy"></select>
+								</div>
+								<div class="upe-grow">
+									<label for="upe-custom-tax-value"><?php esc_html_e( 'Custom Term Slug', 'universal-post-import-export' ); ?></label>
+									<input id="upe-custom-tax-value" type="text" placeholder="<?php echo esc_attr__( 'e.g. premium', 'universal-post-import-export' ); ?>" />
+								</div>
+							</div>
 						</div>
-						<div>
-							<label for="upe-category"><?php esc_html_e( 'Category', 'universal-post-import-export' ); ?></label>
-							<select id="upe-category">
-								<option value=""><?php esc_html_e( 'All categories', 'universal-post-import-export' ); ?></option>
-								<?php foreach ( $categories as $term ) : ?>
-									<option value="<?php echo esc_attr( $term->slug ); ?>"><?php echo esc_html( $term->name ); ?></option>
-								<?php endforeach; ?>
-							</select>
-						</div>
-						<div>
-							<label for="upe-tag"><?php esc_html_e( 'Tag', 'universal-post-import-export' ); ?></label>
-							<select id="upe-tag">
-								<option value=""><?php esc_html_e( 'All tags', 'universal-post-import-export' ); ?></option>
-								<?php foreach ( $tags as $term ) : ?>
-									<option value="<?php echo esc_attr( $term->slug ); ?>"><?php echo esc_html( $term->name ); ?></option>
-								<?php endforeach; ?>
-							</select>
-						</div>
-						<div>
-							<label for="upe-author"><?php esc_html_e( 'Author', 'universal-post-import-export' ); ?></label>
-							<select id="upe-author">
-								<option value=""><?php esc_html_e( 'All authors', 'universal-post-import-export' ); ?></option>
-								<?php foreach ( $authors as $author ) : ?>
-									<option value="<?php echo esc_attr( $author->ID ); ?>"><?php echo esc_html( $author->display_name ); ?></option>
-								<?php endforeach; ?>
-							</select>
-						</div>
-						<div>
-							<label for="upe-status"><?php esc_html_e( 'Status', 'universal-post-import-export' ); ?></label>
-							<select id="upe-status">
-								<option value=""><?php esc_html_e( 'Any status', 'universal-post-import-export' ); ?></option>
-								<?php foreach ( $statuses as $status ) : ?>
-									<option value="<?php echo esc_attr( $status->name ); ?>"><?php echo esc_html( $status->label ); ?></option>
-								<?php endforeach; ?>
-							</select>
-						</div>
-						<div>
-							<label for="upe-date-from"><?php esc_html_e( 'Date From', 'universal-post-import-export' ); ?></label>
-							<input id="upe-date-from" type="date" />
-						</div>
-						<div>
-							<label for="upe-date-to"><?php esc_html_e( 'Date To', 'universal-post-import-export' ); ?></label>
-							<input id="upe-date-to" type="date" />
-						</div>
-						<div>
-							<label for="upe-custom-taxonomy"><?php esc_html_e( 'Custom Taxonomy', 'universal-post-import-export' ); ?></label>
-							<select id="upe-custom-taxonomy"></select>
-						</div>
-						<div>
-							<label for="upe-custom-tax-value"><?php esc_html_e( 'Custom Term Slug', 'universal-post-import-export' ); ?></label>
-							<input id="upe-custom-tax-value" type="text" placeholder="<?php echo esc_attr__( 'e.g. premium', 'universal-post-import-export' ); ?>" />
-						</div>
-						<div class="upe-grow">
-							<label for="upe-search"><?php esc_html_e( 'Search Keyword', 'universal-post-import-export' ); ?></label>
-							<input id="upe-search" type="search" placeholder="<?php echo esc_attr__( 'Search title, content, excerpt, slug…', 'universal-post-import-export' ); ?>" />
+
+						<div class="upe-card upe-export-results-card">
+							<div class="upe-section-heading">
+								<div>
+									<span class="upe-kicker"><?php esc_html_e( 'Content', 'universal-post-import-export' ); ?></span>
+									<h2><?php esc_html_e( 'Select export rows', 'universal-post-import-export' ); ?></h2>
+								</div>
+								<div class="upe-export-selection">
+									<label><input id="upe-select-all-page" type="checkbox" /> <?php esc_html_e( 'Visible rows', 'universal-post-import-export' ); ?></label>
+									<label><input id="upe-scope-all" type="checkbox" /> <?php esc_html_e( 'All filtered posts', 'universal-post-import-export' ); ?></label>
+								</div>
+							</div>
+
+							<div id="upe-export-table" class="upe-table-wrap"><?php echo wp_kses_post( self::render_listing_table( $listing ) ); ?></div>
 						</div>
 					</div>
-				</div>
 
-				<div class="upe-card">
-					<div class="upe-toolbar">
-						<div class="upe-toolbar-left">
-							<label><input id="upe-select-all-page" type="checkbox" /> <?php esc_html_e( 'Select visible rows', 'universal-post-import-export' ); ?></label>
-							<label><input id="upe-scope-all" type="checkbox" /> <?php esc_html_e( 'All filtered posts', 'universal-post-import-export' ); ?></label>
+					<aside class="upe-card upe-export-sidebar">
+						<div class="upe-section-heading">
+							<div>
+								<span class="upe-kicker"><?php esc_html_e( 'Export', 'universal-post-import-export' ); ?></span>
+								<h2><?php esc_html_e( 'Package settings', 'universal-post-import-export' ); ?></h2>
+							</div>
 						</div>
-						<div class="upe-toolbar-right">
-							<select id="upe-export-format">
-								<option value="json">JSON</option>
-								<option value="csv">CSV</option>
-								<option value="xml">XML</option>
-								<option value="zip">ZIP</option>
-							</select>
-							<select id="upe-export-schedule">
-								<option value=""><?php esc_html_e( 'No schedule', 'universal-post-import-export' ); ?></option>
-								<option value="hourly"><?php esc_html_e( 'Hourly', 'universal-post-import-export' ); ?></option>
-								<option value="twicedaily"><?php esc_html_e( 'Twice Daily', 'universal-post-import-export' ); ?></option>
-								<option value="daily"><?php esc_html_e( 'Daily', 'universal-post-import-export' ); ?></option>
-								<option value="upe_weekly"><?php esc_html_e( 'Weekly', 'universal-post-import-export' ); ?></option>
-							</select>
-							<input id="upe-preset-name" type="text" placeholder="<?php echo esc_attr__( 'Preset name', 'universal-post-import-export' ); ?>" />
-							<label><input id="upe-migration-mode" type="checkbox" /> <?php esc_html_e( 'Migration mode', 'universal-post-import-export' ); ?></label>
+
+						<div class="upe-export-controls">
+							<div>
+								<label for="upe-export-format"><?php esc_html_e( 'File format', 'universal-post-import-export' ); ?></label>
+								<select id="upe-export-format">
+									<option value="json">JSON</option>
+									<option value="csv">CSV</option>
+									<option value="xml">XML</option>
+									<option value="zip">ZIP</option>
+								</select>
+							</div>
+							<div>
+								<label for="upe-export-schedule"><?php esc_html_e( 'Schedule', 'universal-post-import-export' ); ?></label>
+								<select id="upe-export-schedule">
+									<option value=""><?php esc_html_e( 'No schedule', 'universal-post-import-export' ); ?></option>
+									<option value="hourly"><?php esc_html_e( 'Hourly', 'universal-post-import-export' ); ?></option>
+									<option value="twicedaily"><?php esc_html_e( 'Twice Daily', 'universal-post-import-export' ); ?></option>
+									<option value="daily"><?php esc_html_e( 'Daily', 'universal-post-import-export' ); ?></option>
+									<option value="upe_weekly"><?php esc_html_e( 'Weekly', 'universal-post-import-export' ); ?></option>
+								</select>
+							</div>
+							<div>
+								<label for="upe-preset-name"><?php esc_html_e( 'Preset name', 'universal-post-import-export' ); ?></label>
+								<input id="upe-preset-name" type="text" placeholder="<?php echo esc_attr__( 'Optional preset name', 'universal-post-import-export' ); ?>" />
+							</div>
+							<label class="upe-option-card upe-export-mode">
+								<input id="upe-migration-mode" type="checkbox" />
+								<span>
+									<strong><?php esc_html_e( 'Migration mode', 'universal-post-import-export' ); ?></strong>
+									<small><?php esc_html_e( 'Package related data for moving content between sites.', 'universal-post-import-export' ); ?></small>
+								</span>
+							</label>
+						</div>
+
+						<div class="upe-progress-wrap upe-export-progress" hidden>
+							<div class="upe-progress"><span id="upe-export-progress-bar"></span></div>
+							<p id="upe-export-progress-text"></p>
+						</div>
+
+						<div id="upe-export-result" class="upe-inline-result"></div>
+
+						<div class="upe-export-actions">
 							<button type="button" class="button" id="upe-save-preset"><?php esc_html_e( 'Save Preset', 'universal-post-import-export' ); ?></button>
-							<button type="button" class="button button-primary" id="upe-start-export"><?php esc_html_e( 'Start Export', 'universal-post-import-export' ); ?></button>
+							<button type="button" class="button button-primary button-hero" id="upe-start-export"><?php esc_html_e( 'Start Export', 'universal-post-import-export' ); ?></button>
 						</div>
-					</div>
-
-					<div class="upe-progress-wrap upe-export-progress" hidden>
-						<div class="upe-progress"><span id="upe-export-progress-bar"></span></div>
-						<p id="upe-export-progress-text"></p>
-					</div>
-
-					<div id="upe-export-result" class="upe-inline-result"></div>
-					<div id="upe-export-table"><?php echo wp_kses_post( self::render_listing_table( $listing ) ); ?></div>
+					</aside>
 				</div>
 			</div>
 
 			<div id="upe-tab-import" class="upe-tab-panel">
-				<div class="upe-card">
-					<div id="upe-dropzone" class="upe-dropzone">
-						<input id="upe-import-file" type="file" accept=".json,.csv,.xml,.zip" />
-						<strong><?php esc_html_e( 'Drag and drop an export file', 'universal-post-import-export' ); ?></strong>
-						<p><?php esc_html_e( 'Supported formats: JSON, CSV, XML, ZIP package.', 'universal-post-import-export' ); ?></p>
-					</div>
+				<div class="upe-import-shell">
+					<div class="upe-import-main">
+						<div class="upe-card upe-import-card">
+							<div class="upe-section-heading">
+								<div>
+									<span class="upe-kicker"><?php esc_html_e( 'Step 1', 'universal-post-import-export' ); ?></span>
+									<h2><?php esc_html_e( 'Choose an import source', 'universal-post-import-export' ); ?></h2>
+								</div>
+								<span class="upe-format-pill"><?php esc_html_e( 'JSON, CSV, XML, ZIP', 'universal-post-import-export' ); ?></span>
+							</div>
 
-					<div class="upe-grid upe-grid-import">
-						<div>
-							<label for="upe-remote-url"><?php esc_html_e( 'Remote Import URL', 'universal-post-import-export' ); ?></label>
-							<input id="upe-remote-url" type="url" placeholder="https://example.com/export.zip" />
+							<div class="upe-source-grid">
+								<div id="upe-dropzone" class="upe-dropzone">
+									<input id="upe-import-file" type="file" accept=".json,.csv,.xml,.zip" />
+									<span class="dashicons dashicons-upload upe-source-icon" aria-hidden="true"></span>
+									<strong><?php esc_html_e( 'Drop an export file here', 'universal-post-import-export' ); ?></strong>
+									<p><?php esc_html_e( 'or click to browse from your computer.', 'universal-post-import-export' ); ?></p>
+								</div>
+
+								<div class="upe-remote-panel">
+									<div class="upe-source-icon-wrap">
+										<span class="dashicons dashicons-admin-site-alt3" aria-hidden="true"></span>
+									</div>
+									<div class="upe-remote-copy">
+										<h3><?php esc_html_e( 'Import from URL', 'universal-post-import-export' ); ?></h3>
+										<p><?php esc_html_e( 'Preview a hosted export package before importing it.', 'universal-post-import-export' ); ?></p>
+									</div>
+									<label for="upe-remote-url"><?php esc_html_e( 'Remote Import URL', 'universal-post-import-export' ); ?></label>
+									<div class="upe-remote-control">
+										<input id="upe-remote-url" type="url" placeholder="https://example.com/export.zip" />
+										<button type="button" class="button" id="upe-preview-remote"><?php esc_html_e( 'Preview', 'universal-post-import-export' ); ?></button>
+									</div>
+								</div>
+							</div>
 						</div>
-						<div class="upe-import-action">
-							<button type="button" class="button" id="upe-preview-remote"><?php esc_html_e( 'Preview Remote File', 'universal-post-import-export' ); ?></button>
+
+						<div class="upe-card upe-import-card">
+							<div class="upe-section-heading">
+								<div>
+									<span class="upe-kicker"><?php esc_html_e( 'Step 2', 'universal-post-import-export' ); ?></span>
+									<h2><?php esc_html_e( 'Set import behavior', 'universal-post-import-export' ); ?></h2>
+								</div>
+							</div>
+
+							<div class="upe-grid upe-grid-options upe-option-grid">
+								<label class="upe-option-card">
+									<input id="upe-update-existing" type="checkbox" />
+									<span>
+										<strong><?php esc_html_e( 'Update existing posts', 'universal-post-import-export' ); ?></strong>
+										<small><?php esc_html_e( 'Match records and refresh their stored content.', 'universal-post-import-export' ); ?></small>
+									</span>
+								</label>
+								<label class="upe-option-card">
+									<input id="upe-skip-duplicates" type="checkbox" checked="checked" />
+									<span>
+										<strong><?php esc_html_e( 'Skip duplicates', 'universal-post-import-export' ); ?></strong>
+										<small><?php esc_html_e( 'Avoid creating items that already exist.', 'universal-post-import-export' ); ?></small>
+									</span>
+								</label>
+								<label class="upe-option-card">
+									<input id="upe-create-new" type="checkbox" checked="checked" />
+									<span>
+										<strong><?php esc_html_e( 'Create new items', 'universal-post-import-export' ); ?></strong>
+										<small><?php esc_html_e( 'Add records that are not already present.', 'universal-post-import-export' ); ?></small>
+									</span>
+								</label>
+								<label class="upe-option-card">
+									<input id="upe-dry-run" type="checkbox" />
+									<span>
+										<strong><?php esc_html_e( 'Dry run only', 'universal-post-import-export' ); ?></strong>
+										<small><?php esc_html_e( 'Validate the file without changing content.', 'universal-post-import-export' ); ?></small>
+									</span>
+								</label>
+							</div>
 						</div>
 					</div>
 
-					<div class="upe-grid upe-grid-options">
-						<label><input id="upe-update-existing" type="checkbox" /> <?php esc_html_e( 'Update existing posts', 'universal-post-import-export' ); ?></label>
-						<label><input id="upe-skip-duplicates" type="checkbox" checked="checked" /> <?php esc_html_e( 'Skip duplicates', 'universal-post-import-export' ); ?></label>
-						<label><input id="upe-create-new" type="checkbox" checked="checked" /> <?php esc_html_e( 'Create new items', 'universal-post-import-export' ); ?></label>
-						<label><input id="upe-dry-run" type="checkbox" /> <?php esc_html_e( 'Dry run only', 'universal-post-import-export' ); ?></label>
-					</div>
-
-					<div class="upe-progress-wrap upe-import-progress" hidden>
-						<div class="upe-progress"><span id="upe-import-progress-bar"></span></div>
-						<p id="upe-import-progress-text"></p>
-					</div>
-
-					<div class="upe-toolbar">
-						<div class="upe-toolbar-left">
-							<span id="upe-import-detected" class="upe-muted"></span>
+					<aside class="upe-card upe-import-sidebar">
+						<div class="upe-section-heading">
+							<div>
+								<span class="upe-kicker"><?php esc_html_e( 'Step 3', 'universal-post-import-export' ); ?></span>
+								<h2><?php esc_html_e( 'Review and run', 'universal-post-import-export' ); ?></h2>
+							</div>
 						</div>
-						<div class="upe-toolbar-right">
-							<button type="button" class="button button-primary" id="upe-start-import" disabled="disabled"><?php esc_html_e( 'Start Import', 'universal-post-import-export' ); ?></button>
+
+						<div class="upe-import-status">
+							<span class="dashicons dashicons-visibility" aria-hidden="true"></span>
+							<span id="upe-import-detected" class="upe-muted"><?php esc_html_e( 'Preview a source to detect its contents.', 'universal-post-import-export' ); ?></span>
+						</div>
+
+						<div class="upe-progress-wrap upe-import-progress" hidden>
+							<div class="upe-progress"><span id="upe-import-progress-bar"></span></div>
+							<p id="upe-import-progress-text"></p>
+						</div>
+
+						<div class="upe-import-actions">
+							<button type="button" class="button button-primary button-hero" id="upe-start-import" disabled="disabled"><?php esc_html_e( 'Start Import', 'universal-post-import-export' ); ?></button>
 							<button type="button" class="button" id="upe-retry-failed" hidden><?php esc_html_e( 'Retry Failed Items', 'universal-post-import-export' ); ?></button>
 						</div>
-					</div>
 
-					<div id="upe-import-preview" class="upe-import-preview"></div>
+						<div id="upe-import-preview" class="upe-import-preview"></div>
+					</aside>
 				</div>
 			</div>
 

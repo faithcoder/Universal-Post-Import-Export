@@ -3,7 +3,7 @@
  * Plugin Name: Universal Post Import Export
  * Plugin URI:  https://faithcoder.com/
  * Description: Selectively export and import posts, pages, WooCommerce data, and custom post content from one WordPress dashboard.
- * Version:     1.0.0
+ * Version:     2.0.0
  * Author:      M Arif
  * License:     GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
